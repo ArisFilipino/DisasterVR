@@ -1,0 +1,11 @@
+Model Information:
+* title:	House Disaster
+* source:	https://sketchfab.com/3d-models/house-disaster-ea8df8a239114634b8b6e65912cc1840
+* author:	jimbogies (https://sketchfab.com/jimbogies)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "House Disaster" (https://sketchfab.com/3d-models/house-disaster-ea8df8a239114634b8b6e65912cc1840) by jimbogies (https://sketchfab.com/jimbogies) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
