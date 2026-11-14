@@ -16,7 +16,7 @@ public class Selectfeedback : MonoBehaviour
 
     public void Hover()
     {
-        transform.localScale = originalScale * 1.1f;
+        transform.localScale = originalScale * 10f;
     }
 
     public void Selected()
