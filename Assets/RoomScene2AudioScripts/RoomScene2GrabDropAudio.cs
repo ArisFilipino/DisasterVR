@@ -1,9 +1,6 @@
-
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using Oculus.Interaction;
 
-[RequireComponent(typeof(XRGrabInteractable))]
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(AudioSource))]
 public class RoomScene2GrabDropAudio : MonoBehaviour
@@ -19,86 +16,70 @@ public class RoomScene2GrabDropAudio : MonoBehaviour
     public ObjectWeight weight = ObjectWeight.Light;
     public float minimumImpactSpeed = 0.3f;
 
-    private XRGrabInteractable grabInteractable;
+    private Grabbable grabbable;
     private AudioSource audioSource;
-    private bool waitingForLanding;
-    private float releaseTime;
+    private bool isGrabbed = false;
+    private float lastDropTime = -1f;
 
     private void Awake()
     {
-        grabInteractable = GetComponent<XRGrabInteractable>();
+        grabbable = GetComponent<Grabbable>();
         audioSource = GetComponent<AudioSource>();
+        audioSource.playOnAwake = false;
+        audioSource.spatialBlend = 1f; // 3D spatial audio at the object's position
     }
 
     private void OnEnable()
     {
-        // Detects when the object is picked up
-        grabInteractable.firstSelectEntered.AddListener(OnGrab);
-
-        // Detects when the object is released
-        grabInteractable.lastSelectExited.AddListener(OnRelease);
+        if (grabbable != null)
+        {
+            grabbable.WhenPointerEventRaised += HandlePointerEventRaised;
+        }
     }
 
     private void OnDisable()
     {
-        grabInteractable.firstSelectEntered.RemoveListener(OnGrab);
-        grabInteractable.lastSelectExited.RemoveListener(OnRelease);
+        if (grabbable != null)
+        {
+            grabbable.WhenPointerEventRaised -= HandlePointerEventRaised;
+        }
     }
 
-    private void OnGrab(SelectEnterEventArgs args)
+    private void HandlePointerEventRaised(PointerEvent evt)
     {
-        waitingForLanding = false;
-
-        if (grabSound != null)
-            audioSource.PlayOneShot(grabSound);
-    }
-
-    private void OnRelease(SelectExitEventArgs args)
-    {
-        // Waits for the released object to hit a surface
-        waitingForLanding = true;
-        releaseTime = Time.time;
-    }
-
-    private void Update()
-    {
-        // Cancels if the object does not land within the five seconds
-        if (waitingForLanding && Time.time - releaseTime > 5f)
-            waitingForLanding = false;
+        if (evt.Type == PointerEventType.Select)
+        {
+            if (!isGrabbed)
+            {
+                isGrabbed = true;
+                if (grabSound != null)
+                {
+                    audioSource.PlayOneShot(grabSound);
+                }
+            }
+        }
+        else if (evt.Type == PointerEventType.Unselect || evt.Type == PointerEventType.Cancel)
+        {
+            isGrabbed = false;
+        }
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (!waitingForLanding ||
-            collision.relativeVelocity.magnitude < minimumImpactSpeed)
-            return;
+        if (isGrabbed) return;
+        if (collision.relativeVelocity.magnitude < minimumImpactSpeed) return;
+        if (Time.time - lastDropTime < 0.15f) return;
 
-        waitingForLanding = false;
+        AudioClip clipToPlay = weight == ObjectWeight.Heavy ? heavyDropSound : lightDropSound;
+        if (clipToPlay == null)
+        {
+            clipToPlay = lightDropSound != null ? lightDropSound : heavyDropSound;
+        }
 
-        AudioClip impactClip = weight == ObjectWeight.Heavy
-            ? heavyDropSound
-            : lightDropSound;
-
-        if (impactClip != null)
-            audioSource.PlayOneShot(impactClip);
-    }
-
-    // Audio-only testing without a headse
-    [ContextMenu("Test Grab Audio")]
-    private void TestGrabAudio()
-    {
-        if (grabSound != null)
-            GetComponent<AudioSource>().PlayOneShot(grabSound);
-    }
-
-    [ContextMenu("Test Drop Audio")]
-    private void TestDropAudio()
-    {
-        AudioClip impactClip = weight == ObjectWeight.Heavy
-            ? heavyDropSound
-            : lightDropSound;
-
-        if (impactClip != null)
-            GetComponent<AudioSource>().PlayOneShot(impactClip);
+        if (clipToPlay != null)
+        {
+            lastDropTime = Time.time;
+            audioSource.PlayOneShot(clipToPlay);
+        }
     }
 }
