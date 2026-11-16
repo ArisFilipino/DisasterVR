@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "DisasterVR.slnx"
+    "dotnet.defaultSolution": "DisasterVR-Pat.slnx"
 }
