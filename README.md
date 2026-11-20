@@ -40,8 +40,8 @@ A virtual reality disaster preparedness and NPC rescue built in Unity with the M
 
 ## SECTION 3: FOR PLAYTESTERS
 
-### How to Test
-1. **Pull the Latest Build:** Switch to and pull the `main` branch (`git checkout main && git pull origin main`).
+### How to Test Latest Build Before Submission
+1. **Pull the Latest Build:** Switch to and pull the `Pat` branch (`git checkout Pat && git pull origin Pat`).
 2. **Launch the Scene:** Open the project in Unity, open **`RoomScene2`**, and hit **Play**.
 3. **Expected Functionalities:**
    - Earthquake simulation and accompanying SFX trigger properly.
