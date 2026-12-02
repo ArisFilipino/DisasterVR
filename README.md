@@ -1,24 +1,24 @@
-# DisasterVR (v0.2)
+# DisasterVR (v0.3)
 
 A virtual reality disaster preparedness and NPC rescue built in Unity with the Meta XR Interaction SDK.
 
 ---
 
-## SECTION 1: v0.2 STATE
+## SECTION 1: v0.3 STATE
 
 ### Current Functionalities
 
-- [x] **Earthquake Simulation:** Environmental tremors accompanied by earthquake sound effects.
-- [x] **Interactive Doors:** Hand/controller touch interaction to open and close doors.
-- [x] **Living Room Prop Interaction:** Interactable objects in the living room with hover and select highlights.
-- [x] **Interaction SFX:** Sound effects triggered when grabbing, dropping, and interacting with objects.
+- [x] **Earthquake Simulation**: Environmental tremors accompanied by earthquake sound effects.
+- [x] **Interactive Doors**: Hand/controller touch interaction to open and close doors.
+- [x] **Living Room Prop Interaction**: Interactable objects in the living room with hover and select highlights.
+- [x] **Interaction SFX**: Sound effects triggered when grabbing, dropping, and interacting with objects.
+- [x] **NPC Primitive & Callout**: NPC primitive in bathroom calls out for help until player locates them. 
 
 ---
 
 ### Not Yet Implemented
 
-- [ ] **NPC Integration & States:** Callout, follow player, panic, injured, and healed behaviors.
-- [ ] **NPC Callout Audio:** Voice lines and audio cues for NPC states.
+- [ ] **NPC Refinement & States**: NPC asset, states (follow player, panic, injured, and healed behaviors).
 - [ ] **Scene Destruction:** Structural and environmental damage triggered upon earthquake impact.
 - [ ] **Radial UI Menu:** In-VR radial menu for player actions and tools.
 - [ ] **Dynamic Hazards:** Hazards that appear while player tries to get through a level (e.g. falling debris).
@@ -41,10 +41,11 @@ A virtual reality disaster preparedness and NPC rescue built in Unity with the M
 ## SECTION 3: FOR PLAYTESTERS
 
 ### How to Test Latest Build Before Submission
-1. **Pull the Latest Build:** Switch to and pull the `Pat` branch (`git checkout Pat && git pull origin Pat`).
+1. **Pull the Latest Build:** Pull the `main` branch (`git pull origin main`).
 2. **Launch the Scene:** Open the project in Unity, open **`RoomScene2`**, and hit **Play**.
 3. **Expected Functionalities:**
    - Earthquake simulation and accompanying SFX trigger properly.
+   - NPC "Help, help!" call out SFX plays at random intervals and stops when player is in close proximity to NPC.
    - Interactable objects display hover/select highlights.
    - Interacting with objects (grabbing/dropping) plays SFX.
    - Doors open and close when touched with your hand/controller.
