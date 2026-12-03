@@ -399,7 +399,7 @@ GameObject:
   - component: {fileID: 37559011}
   - component: {fileID: 37559013}
   - component: {fileID: 37559012}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Int_Door Lock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -489,7 +489,7 @@ GameObject:
   - component: {fileID: 39261933}
   - component: {fileID: 39261935}
   - component: {fileID: 39261934}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Int_Door Knob
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -729,7 +729,7 @@ GameObject:
   - component: {fileID: 42531614}
   - component: {fileID: 42531616}
   - component: {fileID: 42531615}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Push
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -972,6 +972,85 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1824015874}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &54891392
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 54891395}
+  - component: {fileID: 54891394}
+  - component: {fileID: 54891393}
+  m_Layer: 0
+  m_Name: EventSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &54891393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54891392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.UI.InputSystemUIInputModule
+  m_SendPointerHoverToParent: 1
+  m_MoveRepeatDelay: 0.5
+  m_MoveRepeatRate: 0.1
+  m_XRTrackingOrigin: {fileID: 0}
+  m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_PointAction: {fileID: -1654692200621890270, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_MoveAction: {fileID: -8784545083839296357, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_SubmitAction: {fileID: 392368643174621059, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_CancelAction: {fileID: 7727032971491509709, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_LeftClickAction: {fileID: 3001919216989983466, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_MiddleClickAction: {fileID: -2185481485913320682, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_RightClickAction: {fileID: -4090225696740746782, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_ScrollWheelAction: {fileID: 6240969308177333660, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_DeselectOnBackgroundClick: 1
+  m_PointerBehavior: 0
+  m_CursorLockBehavior: 0
+  m_ScrollDeltaPerTick: 6
+--- !u!114 &54891394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54891392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
+  m_FirstSelected: {fileID: 0}
+  m_sendNavigationEvents: 1
+  m_DragThreshold: 10
+--- !u!4 &54891395
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54891392}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &55170036
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1044,7 +1123,7 @@ GameObject:
   - component: {fileID: 61727820}
   - component: {fileID: 61727822}
   - component: {fileID: 61727821}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Int_Door Lock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1863,6 +1942,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 1295196397471629250, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1881478864280632602, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3255673126108304427, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3813802598777334903, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
       propertyPath: m_LocalPosition.x
       value: -7.629389
@@ -1903,6 +1994,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8615917613655224574, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 8788053114788306297, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
       propertyPath: openandclose1
       value: 
@@ -1925,6 +2020,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3255673126108304427, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1730288825}
+    - targetCorrespondingSourceObject: {fileID: 3255673126108304427, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1730288829}
   m_SourcePrefab: {fileID: 100100000, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
 --- !u!4 &137211565 stripped
 Transform:
@@ -2439,7 +2537,7 @@ GameObject:
   - component: {fileID: 167763234}
   - component: {fileID: 167763236}
   - component: {fileID: 167763235}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Int_Door Knob
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2751,7 +2849,7 @@ GameObject:
   - component: {fileID: 186733058}
   - component: {fileID: 186733060}
   - component: {fileID: 186733059}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3019,7 +3117,7 @@ GameObject:
   - component: {fileID: 204752355}
   - component: {fileID: 204752357}
   - component: {fileID: 204752356}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Push.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3109,7 +3207,7 @@ GameObject:
   - component: {fileID: 206032873}
   - component: {fileID: 206032875}
   - component: {fileID: 206032874}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Push.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4352,7 +4450,7 @@ GameObject:
   - component: {fileID: 288093626}
   - component: {fileID: 288093628}
   - component: {fileID: 288093627}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SelectHighlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4444,7 +4542,7 @@ GameObject:
   - component: {fileID: 294727009}
   - component: {fileID: 294727011}
   - component: {fileID: 294727010}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Int_Door Knob
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4955,6 +5053,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 1295196397471629250, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1881478864280632602, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3255673126108304427, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3813802598777334903, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.6096225
@@ -4995,6 +5105,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8615917613655224574, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 8788053114788306297, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
       propertyPath: openandclose1
       value: 
@@ -5017,6 +5131,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3255673126108304427, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1692003347}
+    - targetCorrespondingSourceObject: {fileID: 3255673126108304427, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1692003351}
   m_SourcePrefab: {fileID: 100100000, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
 --- !u!1001 &322079588
 PrefabInstance:
@@ -5074,13 +5191,45 @@ PrefabInstance:
       propertyPath: m_Name
       value: Glass Door L
       objectReference: {fileID: 0}
+    - target: {fileID: 6213943359310972478, guid: eaaaafd5975a5d544a3d11507b3670ec, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6214028149360454276, guid: eaaaafd5975a5d544a3d11507b3670ec, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6214205132295182960, guid: eaaaafd5975a5d544a3d11507b3670ec, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6214306773431542538, guid: eaaaafd5975a5d544a3d11507b3670ec, type: 3}
       propertyPath: m_Name
       value: Glass Door R
       objectReference: {fileID: 0}
+    - target: {fileID: 6214306773431542538, guid: eaaaafd5975a5d544a3d11507b3670ec, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6214766920575356516, guid: eaaaafd5975a5d544a3d11507b3670ec, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6214808282678918472, guid: eaaaafd5975a5d544a3d11507b3670ec, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6214847595401432106, guid: eaaaafd5975a5d544a3d11507b3670ec, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6214939011774631786, guid: eaaaafd5975a5d544a3d11507b3670ec, type: 3}
       propertyPath: m_Name
       value: Glass Door
+      objectReference: {fileID: 0}
+    - target: {fileID: 6214939011774631786, guid: eaaaafd5975a5d544a3d11507b3670ec, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6317541771475920052, guid: eaaaafd5975a5d544a3d11507b3670ec, type: 3}
       propertyPath: openandclose1
@@ -5109,6 +5258,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1408396563}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6214939011774631786, guid: eaaaafd5975a5d544a3d11507b3670ec, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 568438125}
     - targetCorrespondingSourceObject: {fileID: 6214306773431542538, guid: eaaaafd5975a5d544a3d11507b3670ec, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1089212633}
@@ -5330,6 +5482,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 1295196397471629250, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1881478864280632602, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3255673126108304427, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3813802598777334903, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.5096226
@@ -5370,6 +5534,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8615917613655224574, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 8788053114788306297, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
       propertyPath: openandclose1
       value: 
@@ -5391,6 +5559,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3255673126108304427, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
       insertIndex: -1
       addedObject: {fileID: 652741510}
+    - targetCorrespondingSourceObject: {fileID: 3255673126108304427, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 652741515}
   m_SourcePrefab: {fileID: 100100000, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
 --- !u!4 &347485200 stripped
 Transform:
@@ -5543,7 +5714,7 @@ GameObject:
   - component: {fileID: 357195442}
   - component: {fileID: 357195444}
   - component: {fileID: 357195443}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Int_Door Knob
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5757,7 +5928,7 @@ GameObject:
   - component: {fileID: 367233137}
   - component: {fileID: 367233139}
   - component: {fileID: 367233138}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5982,7 +6153,7 @@ GameObject:
   - component: {fileID: 378855345}
   - component: {fileID: 378855347}
   - component: {fileID: 378855346}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Int_Door Lock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6645,7 +6816,7 @@ GameObject:
   - component: {fileID: 412085575}
   - component: {fileID: 412085577}
   - component: {fileID: 412085576}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: HoverHighlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7339,7 +7510,7 @@ GameObject:
   - component: {fileID: 471067124}
   - component: {fileID: 471067126}
   - component: {fileID: 471067125}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SelectHighlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7649,7 +7820,7 @@ GameObject:
   - component: {fileID: 515978273}
   - component: {fileID: 515978275}
   - component: {fileID: 515978274}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Int_Door Lock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8337,6 +8508,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7463568321407328904, guid: f00af83dfea20324d8081f143b53730c, type: 3}
   m_PrefabInstance: {fileID: 563685431}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &568438121 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6214939011774631786, guid: eaaaafd5975a5d544a3d11507b3670ec, type: 3}
+  m_PrefabInstance: {fileID: 322079588}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &568438125
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 568438121}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 2.5, y: 2, z: 0.36400002}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 0
+  m_Center: {x: -1.25, y: 2, z: 1.1500001}
+  m_TimeToStationary: 0.5
 --- !u!1 &571982343
 GameObject:
   m_ObjectHideFlags: 0
@@ -8384,7 +8576,7 @@ GameObject:
   - component: {fileID: 573189275}
   - component: {fileID: 573189277}
   - component: {fileID: 573189276}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Int_Door Lock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8672,7 +8864,7 @@ GameObject:
   - component: {fileID: 586318040}
   - component: {fileID: 586318042}
   - component: {fileID: 586318041}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Handle.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8931,7 +9123,7 @@ GameObject:
   - component: {fileID: 597345157}
   - component: {fileID: 597345159}
   - component: {fileID: 597345158}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Int_Door Knob
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9655,6 +9847,22 @@ MonoBehaviour:
   selectHighlight: {fileID: 1720681721}
   leftHandAnchor: {fileID: 0}
   rightHandAnchor: {fileID: 0}
+--- !u!208 &652741515
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 652741503}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.73, y: 1.4250001, z: 0.042000003}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 0
+  m_Center: {x: -0.739, y: 1.4440001, z: 0.042000003}
+  m_TimeToStationary: 0.5
 --- !u!1 &657509252
 GameObject:
   m_ObjectHideFlags: 0
@@ -9760,7 +9968,7 @@ GameObject:
   - component: {fileID: 669597100}
   - component: {fileID: 669597102}
   - component: {fileID: 669597101}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Push
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10466,7 +10674,7 @@ GameObject:
   - component: {fileID: 690153503}
   - component: {fileID: 690153505}
   - component: {fileID: 690153504}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Int_Door Knob
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11292,6 +11500,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1588067469}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &722610205 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6526184997809920213, guid: aec71fa5d6ab24744bbfb3afb66de766, type: 3}
+  m_PrefabInstance: {fileID: 1797292764}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &729541549
 GameObject:
   m_ObjectHideFlags: 0
@@ -11885,7 +12098,7 @@ GameObject:
   - component: {fileID: 795704827}
   - component: {fileID: 795704829}
   - component: {fileID: 795704828}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SelectHighlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12340,6 +12553,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Ent. Floor
       objectReference: {fileID: 0}
+    - target: {fileID: 2598375871135957123, guid: 44c2c1ab745c05740b134b9f0487d99b, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2598375871136324771, guid: 44c2c1ab745c05740b134b9f0487d99b, type: 3}
       propertyPath: m_LocalScale.x
       value: 2.4400063
@@ -12570,7 +12787,7 @@ GameObject:
   - component: {fileID: 839792195}
   - component: {fileID: 839792197}
   - component: {fileID: 839792196}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Int_Door Lock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12905,6 +13122,70 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.008976316, y: -0.064772196, z: -0.067473285}
     m_Extent: {x: 0.0043462086, y: 0.006806761, z: 0.0068782493}
   m_DirtyAABB: 0
+--- !u!1 &853408905
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 853408906}
+  - component: {fileID: 853408907}
+  m_Layer: 0
+  m_Name: NavMesh Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &853408906
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 853408905}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8.20142, y: 1.48176, z: 31.18}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &853408907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 853408905}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 0
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 55
+  m_UseGeometry: 0
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.1
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: 1c8b00b3e531945309736531602a9a06, type: 2}
+  m_BuildHeightMesh: 0
 --- !u!1 &856009681
 GameObject:
   m_ObjectHideFlags: 0
@@ -15643,7 +15924,7 @@ GameObject:
   - component: {fileID: 1043408523}
   - component: {fileID: 1043408525}
   - component: {fileID: 1043408524}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: HoverHighlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16952,7 +17233,7 @@ GameObject:
   - component: {fileID: 1161937730}
   - component: {fileID: 1161937732}
   - component: {fileID: 1161937731}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Int_Door Lock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18440,7 +18721,7 @@ GameObject:
   - component: {fileID: 1245427712}
   - component: {fileID: 1245427714}
   - component: {fileID: 1245427713}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Int_Door Knob
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18924,7 +19205,8 @@ GameObject:
   - component: {fileID: 1277972109}
   - component: {fileID: 1277972108}
   - component: {fileID: 1277972107}
-  - component: {fileID: 1277972106}
+  - component: {fileID: 1277972114}
+  - component: {fileID: 1277972115}
   m_Layer: 0
   m_Name: NPC
   m_TagString: Untagged
@@ -18932,23 +19214,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1277972106
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1277972105}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cdfbddb6f24194ed2b123dd2beaa06a3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCHelpCaller
-  initialDelay: 5
-  minShoutInterval: 2.5
-  maxShoutInterval: 5.5
-  playerHead: {fileID: 682736275}
-  rescueDistance: 3
 --- !u!135 &1277972107
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -19162,6 +19427,66 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!195 &1277972114
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1277972105}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 2
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 1.5
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 1
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!114 &1277972115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1277972105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b0ba6daa53c441a8a9cf41a5de2e209, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCStateController
+  currentState: 0
+  initialShoutDelay: 5
+  minShoutInterval: 2.5
+  maxShoutInterval: 5.5
+  rescueDistance: 2.5
+  playerHead: {fileID: 682736275}
+  leftHand: {fileID: 1729027846}
+  rightHand: {fileID: 707366047}
+  panicMeter: 20
+  calmDistance: 2.2
+  farDistance: 3.8
+  calmRate: 4
+  baselinePanicRate: 1.2
+  farPanicRate: 5
+  wakeUpMeter: 0
+  cprHandReach: 0.75
+  pumpDownSpeed: -0.3
+  gainPerPump: 14
+  decayGraceTime: 1.6
+  wakeUpDecayRate: 22
+  hudCanvas: {fileID: 0}
+  statusSlider: {fileID: 0}
+  sliderFillImage: {fileID: 0}
+  statusLabel: {fileID: 0}
+  panicBarColor: {r: 1, g: 0.3, b: 0.18, a: 1}
+  wakeUpBarColor: {r: 0.2, g: 0.85, b: 0.45, a: 1}
 --- !u!1001 &1282012451
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19373,8 +19698,8 @@ MonoBehaviour:
   onQuakeFinished:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1277972106}
-        m_TargetAssemblyTypeName: NPCHelpCaller, Assembly-CSharp
+      - m_Target: {fileID: 1277972115}
+        m_TargetAssemblyTypeName: NPCStateController, Assembly-CSharp
         m_MethodName: StartCallingForHelp
         m_Mode: 1
         m_Arguments:
@@ -20444,6 +20769,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 1295196397471629250, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1881478864280632602, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3255673126108304427, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3264650260439687135, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
       propertyPath: m_Center.z
       value: 0.06
@@ -20492,6 +20829,10 @@ PrefabInstance:
       propertyPath: m_Convex
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8615917613655224574, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 8788053114788306297, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
     - {fileID: 5201559239131427782, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
@@ -20516,6 +20857,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3255673126108304427, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1458820122}
+    - targetCorrespondingSourceObject: {fileID: 3255673126108304427, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1458820128}
   m_SourcePrefab: {fileID: 100100000, guid: 62bd457adfa663b4b8de2903bb4c8006, type: 3}
 --- !u!1 &1404200668
 GameObject:
@@ -20709,7 +21053,7 @@ GameObject:
   - component: {fileID: 1408396563}
   - component: {fileID: 1408396565}
   - component: {fileID: 1408396564}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SelectHighlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20938,7 +21282,7 @@ GameObject:
   - component: {fileID: 1438250281}
   - component: {fileID: 1438250283}
   - component: {fileID: 1438250282}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: HoverHighlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21127,7 +21471,7 @@ GameObject:
   - component: {fileID: 1458132534}
   - component: {fileID: 1458132536}
   - component: {fileID: 1458132535}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: HoverHighlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21398,6 +21742,22 @@ MonoBehaviour:
   selectHighlight: {fileID: 0}
   leftHandAnchor: {fileID: 0}
   rightHandAnchor: {fileID: 0}
+--- !u!208 &1458820128
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1458820115}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.73, y: 1.4250001, z: 0.042000003}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 0
+  m_Center: {x: -0.739, y: 1.4440001, z: 0.042000003}
+  m_TimeToStationary: 0.5
 --- !u!1001 &1461481906
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24486,6 +24846,22 @@ MonoBehaviour:
   selectHighlight: {fileID: 0}
   leftHandAnchor: {fileID: 0}
   rightHandAnchor: {fileID: 0}
+--- !u!208 &1692003351
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1692003340}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.73, y: 1.4250001, z: 0.042000003}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 0
+  m_Center: {x: -0.739, y: 1.4440001, z: 0.042000003}
+  m_TimeToStationary: 0.5
 --- !u!4 &1698377020 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6200877827776005092, guid: 4a111030cf811f542a01c361f491a2b1, type: 3}
@@ -24904,7 +25280,7 @@ GameObject:
   - component: {fileID: 1720681722}
   - component: {fileID: 1720681724}
   - component: {fileID: 1720681723}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SelectHighlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25197,6 +25573,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Oculus.Interaction::Oculus.Interaction.Surfaces.ColliderSurface
   _collider: {fileID: 1730288822}
+--- !u!208 &1730288829
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730288818}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.73, y: 1.4250001, z: 0.042000003}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 0
+  m_Center: {x: -0.739, y: 1.4440001, z: 0.042000003}
+  m_TimeToStationary: 0.5
 --- !u!1001 &1736980554
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25889,7 +26281,7 @@ GameObject:
   - component: {fileID: 1792261629}
   - component: {fileID: 1792261631}
   - component: {fileID: 1792261630}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Handle.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26063,13 +26455,48 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6526184997809920213, guid: aec71fa5d6ab24744bbfb3afb66de766, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1797292766}
   m_SourcePrefab: {fileID: 100100000, guid: aec71fa5d6ab24744bbfb3afb66de766, type: 3}
 --- !u!4 &1797292765 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6526184997810210037, guid: aec71fa5d6ab24744bbfb3afb66de766, type: 3}
   m_PrefabInstance: {fileID: 1797292764}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1797292766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722610205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 0
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_UseGeometry: 0
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.1
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: 15a0473a6b2b54a31bb1a30e220c47c7, type: 2}
+  m_BuildHeightMesh: 0
 --- !u!1 &1798273820
 GameObject:
   m_ObjectHideFlags: 0
@@ -26510,7 +26937,7 @@ GameObject:
   - component: {fileID: 1826790019}
   - component: {fileID: 1826790021}
   - component: {fileID: 1826790020}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: HoverHighlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27254,7 +27681,7 @@ GameObject:
   - component: {fileID: 1845265823}
   - component: {fileID: 1845265825}
   - component: {fileID: 1845265824}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Int_Door Knob
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28728,7 +29155,7 @@ GameObject:
   - component: {fileID: 1966523731}
   - component: {fileID: 1966523733}
   - component: {fileID: 1966523732}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: HoverHighlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30277,7 +30704,7 @@ GameObject:
   - component: {fileID: 2064765675}
   - component: {fileID: 2064765677}
   - component: {fileID: 2064765676}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Int_Door Lock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30429,7 +30856,7 @@ GameObject:
   - component: {fileID: 2073119329}
   - component: {fileID: 2073119331}
   - component: {fileID: 2073119330}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SelectHighlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31027,3 +31454,5 @@ SceneRoots:
   - {fileID: 649745168}
   - {fileID: 1313041110}
   - {fileID: 1277972112}
+  - {fileID: 853408906}
+  - {fileID: 54891395}
