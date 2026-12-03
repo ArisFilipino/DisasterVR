@@ -1,10 +1,10 @@
-# DisasterVR (v0.3)
+# DisasterVR (v0.4)
 
 A virtual reality disaster preparedness and NPC rescue built in Unity with the Meta XR Interaction SDK.
 
 ---
 
-## SECTION 1: v0.3 STATE
+## SECTION 1: v0.4 STATE
 
 ### Current Functionalities
 
@@ -12,16 +12,18 @@ A virtual reality disaster preparedness and NPC rescue built in Unity with the M
 - [x] **Interactive Doors**: Hand/controller touch interaction to open and close doors.
 - [x] **Living Room Prop Interaction**: Interactable objects in the living room with hover and select highlights.
 - [x] **Interaction SFX**: Sound effects triggered when grabbing, dropping, and interacting with objects.
-- [x] **NPC Primitive & Callout**: NPC primitive in bathroom calls out for help until player locates them. 
+- [x] **NPC Callout & Follow Player**: NPC primitive in bathroom calls out for help until player locates them, and follows player.
 
 ---
 
 ### Not Yet Implemented
 
-- [ ] **NPC Refinement & States**: NPC asset, states (follow player, panic, injured, and healed behaviors).
-- [ ] **Scene Destruction:** Structural and environmental damage triggered upon earthquake impact.
-- [ ] **Radial UI Menu:** In-VR radial menu for player actions and tools.
-- [ ] **Dynamic Hazards:** Hazards that appear while player tries to get through a level (e.g. falling debris).
+- [ ] **NPC Refinement**: NPC asset.
+- [ ] **NPC Panic Meter**: Panic Meter HUD on upper right of screen to show NPC's panic meter (max = faint).
+- [ ] **NPC CPR**: CPR mechanic where when NPC faints, continuous CPR motion must be applied to wake up NPC.
+- [ ] **Scene Destruction**: Structural and environmental damage triggered upon earthquake impact.
+- [ ] **Radial UI Menu**: In-VR radial menu for player actions and tools.
+- [ ] **Dynamic Hazards**: Hazards that appear while player tries to get through a level (e.g. falling debris).
 
 ---
 
