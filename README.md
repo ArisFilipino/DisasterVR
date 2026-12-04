@@ -1,17 +1,15 @@
-# DisasterVR (v0.4)
+# DisasterVR (v0.5)
 
 A virtual reality disaster preparedness and NPC rescue built in Unity with the Meta XR Interaction SDK.
 
 ---
 
-## SECTION 1: v0.4 STATE
+## SECTION 1: v0.5 STATE
 
 ### Current Functionalities
 
-- [x] **Earthquake Simulation**: Environmental tremors accompanied by earthquake sound effects.
-- [x] **Interactive Doors**: Hand/controller touch interaction to open and close doors.
-- [x] **Living Room Prop Interaction**: Interactable objects in the living room with hover and select highlights.
-- [x] **Interaction SFX**: Sound effects triggered when grabbing, dropping, and interacting with objects.
+- [x] **Earthquake & Aftershock Simulation**: Environmental tremors accompanied by SFX, with randomized aftershocks.
+- [x] **Interactive Objects**: Hand/controller touch interaction to interact with scene objects with proper audio and visual feedback.
 - [x] **NPC Callout & Follow Player**: NPC primitive in bathroom calls out for help until player locates them, and follows player.
 
 ---
