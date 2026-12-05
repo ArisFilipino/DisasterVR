@@ -8,8 +8,13 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/RoomScene.unity
+    guid: 99a0e222bfd76994091af1bf4a455dd0
+  - enabled: 1
+    path: Assets/Scenes/RoomScene2.unity
+    guid: ba74168305cbf4637afd60e31ec4292b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 7cb6fd9f3d20043a282e4b807b3dac9b, type: 2}
     com.unity.xr.openxr.settings4: {fileID: 11400000, guid: edd87cb731b7747f4ab9ea2614e06e28, type: 2}
-  m_UseUCBPForAssetBundles: 0
