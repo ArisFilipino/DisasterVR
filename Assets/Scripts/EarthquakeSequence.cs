@@ -5,33 +5,61 @@ using UnityEngine.Events;
 public class EarthquakeSequence : MonoBehaviour
 {
     [Header("Targets to Shake")]
-    [Tooltip("Parent object containing your room walls, floor, and props.")]
+    [Tooltip("Parent object containing static walls/floors (keep dynamic props outside this).")]
     public Transform environmentRoot;
-    [Tooltip("Your root [BuildingBlock] Camera Rig (keep intensity very low for VR comfort).")]
+    [Tooltip("Your root [BuildingBlock] Camera Rig (keep intensity low for VR comfort).")]
     public Transform cameraRigRoot;
+
+    [Header("Physics Furniture to Jolt")]
+    [Tooltip("Drag your DynamicFurniture parent object here to auto-include all child Rigidbodies.")]
+    public Transform dynamicFurnitureParent;
+    public Rigidbody[] dynamicProps;
+    public float propJoltForce = 4.5f;
+    public float propJoltInterval = 0.25f;
 
     [Header("Audio Sources")]
     public AudioSource alarmAudio;
     public AudioSource rumbleAudio;
 
-    [Header("Magnitude 7.2 Timing & Intensity")]
+    [Header("Magnitude 7.2 Main Quake")]
     public bool triggerOnStart = true;
-    public float warningLeadTime = 2.0f;    // seconds alarm plays before heavy shaking hits
-    public float quakeDuration = 10.0f;     // total duration of the earthquake
-    public float audioFadeOutDuration = 2.0f; // seconds at the end of the quake to fade audio out
-    public float shakeFrequency = 18.0f;    // speed of seismic oscillation
+    public float warningLeadTime = 2.0f;
+    public float quakeDuration = 10.0f;
+    public float audioFadeOutDuration = 2.0f;
+    public float shakeFrequency = 18.0f;
 
     [Range(0f, 0.3f)]
-    public float environmentShakeIntensity = 0.08f; // strong visual room shake (meters)
+    public float environmentShakeIntensity = 0.08f;
     [Range(0f, 0.05f)]
-    public float cameraRigShakeIntensity = 0.015f;  // subtle physical shake on VR rig
+    public float cameraRigShakeIntensity = 0.015f;
 
-    [Header("Events (For Dust VFX & Debris Later)")]
+    [Header("Aftershocks")]
+    public bool enableAftershocks = true;
+    public int aftershockCount = 2;
+    public float minDelayBetweenAftershocks = 12.0f;
+    public float maxDelayBetweenAftershocks = 22.0f;
+    public float minAftershockDuration = 2.5f;
+    public float maxAftershockDuration = 4.5f;
+    [Range(0.1f, 0.8f)]
+    public float aftershockIntensityScale = 0.45f; // 45% of main quake strength
+
+    [Header("Events")]
     public UnityEvent onQuakeStarted;
     public UnityEvent onQuakeFinished;
+    public UnityEvent onAftershockStarted;
+
+    private Vector3 _origEnvPos;
+    private Vector3 _origRigPos;
+    private float _origAlarmVol;
+    private float _origRumbleVol;
 
     private void Start()
     {
+        if (dynamicFurnitureParent != null)
+        {
+            dynamicProps = dynamicFurnitureParent.GetComponentsInChildren<Rigidbody>();
+        }
+
         if (triggerOnStart)
         {
             StartEarthquake();
@@ -41,56 +69,73 @@ public class EarthquakeSequence : MonoBehaviour
     public void StartEarthquake()
     {
         StopAllCoroutines();
-        StartCoroutine(RunEarthquakeRoutine());
+        StartCoroutine(FullSeismicSequence());
     }
 
-    private IEnumerator RunEarthquakeRoutine()
+    private IEnumerator FullSeismicSequence()
     {
-        float origAlarmVol = alarmAudio != null ? alarmAudio.volume : 1f;
-        float origRumbleVol = rumbleAudio != null ? rumbleAudio.volume : 1f;
+        _origEnvPos = environmentRoot != null ? environmentRoot.position : Vector3.zero;
+        _origRigPos = cameraRigRoot != null ? cameraRigRoot.position : Vector3.zero;
+        _origAlarmVol = alarmAudio != null ? alarmAudio.volume : 1f;
+        _origRumbleVol = rumbleAudio != null ? rumbleAudio.volume : 1f;
 
-        // start background alarm warning
+        // 1. Warning Alarm
         if (alarmAudio != null)
         {
-            alarmAudio.volume = origAlarmVol;
+            alarmAudio.volume = _origAlarmVol;
             alarmAudio.Play();
         }
         yield return new WaitForSeconds(warningLeadTime);
 
-        // start rumble SFX and record exact starting positions
+        // 2. Main Quake
+        onQuakeStarted?.Invoke();
+        yield return StartCoroutine(ShakeRoutine(quakeDuration, 1.0f, true));
+        onQuakeFinished?.Invoke();
+
+        // 3. Aftershocks
+        if (enableAftershocks)
+        {
+            for (int i = 0; i < aftershockCount; i++)
+            {
+                float waitTime = Random.Range(minDelayBetweenAftershocks, maxDelayBetweenAftershocks);
+                yield return new WaitForSeconds(waitTime);
+
+                float shockDuration = Random.Range(minAftershockDuration, maxAftershockDuration);
+                onAftershockStarted?.Invoke();
+                yield return StartCoroutine(ShakeRoutine(shockDuration, aftershockIntensityScale, false));
+            }
+        }
+    }
+
+    private IEnumerator ShakeRoutine(float duration, float intensityMultiplier, bool playAlarm)
+    {
         if (rumbleAudio != null)
         {
             rumbleAudio.volume = 0f;
             rumbleAudio.Play();
         }
-        onQuakeStarted?.Invoke();
-
-        Vector3 origEnvPos = environmentRoot != null ? environmentRoot.position : Vector3.zero;
-        Vector3 origRigPos = cameraRigRoot != null ? cameraRigRoot.position : Vector3.zero;
 
         float elapsed = 0f;
+        float nextJoltTime = 0f;
 
-        // run earthquake with smooth audio fade-in and fade-out
-        while (elapsed < quakeDuration)
+        while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
 
-            // smooth 1-second shake ramp up and 1.5-second shake ramp down
-            float rampIn = Mathf.Clamp01(elapsed / 1.0f);
-            float rampOut = Mathf.Clamp01((quakeDuration - elapsed) / 1.5f);
+            float rampIn = Mathf.Clamp01(elapsed / 0.6f);
+            float rampOut = Mathf.Clamp01((duration - elapsed) / 1.0f);
             float damper = rampIn * rampOut;
 
-            // audio fade-in and fade-out over the final audioFadeOutDuration seconds
-            float audioFadeIn = Mathf.Clamp01(elapsed / 0.4f);
+            float audioFadeIn = Mathf.Clamp01(elapsed / 0.3f);
             float audioFadeOut = audioFadeOutDuration > 0f
-                ? Mathf.Clamp01((quakeDuration - elapsed) / audioFadeOutDuration)
+                ? Mathf.Clamp01((duration - elapsed) / audioFadeOutDuration)
                 : 1f;
 
-            if (alarmAudio != null)
-                alarmAudio.volume = origAlarmVol * audioFadeOut;
+            if (playAlarm && alarmAudio != null)
+                alarmAudio.volume = _origAlarmVol * audioFadeOut;
 
             if (rumbleAudio != null)
-                rumbleAudio.volume = origRumbleVol * audioFadeIn * audioFadeOut;
+                rumbleAudio.volume = (_origRumbleVol * intensityMultiplier) * audioFadeIn * audioFadeOut;
 
             float seed = Time.time * shakeFrequency;
             Vector3 noise = new Vector3(
@@ -100,29 +145,52 @@ public class EarthquakeSequence : MonoBehaviour
             );
 
             if (environmentRoot != null)
-                environmentRoot.position = origEnvPos + noise * (environmentShakeIntensity * damper);
+                environmentRoot.position = _origEnvPos + noise * (environmentShakeIntensity * intensityMultiplier * damper);
 
             if (cameraRigRoot != null)
-                cameraRigRoot.position = origRigPos + noise * (cameraRigShakeIntensity * damper);
+                cameraRigRoot.position = _origRigPos + noise * (cameraRigShakeIntensity * intensityMultiplier * damper);
+
+            // Apply physical impulses to loose furniture
+            if (elapsed >= nextJoltTime)
+            {
+                nextJoltTime = elapsed + propJoltInterval;
+                JoltDynamicProps(intensityMultiplier);
+            }
 
             yield return null;
         }
 
-        // snap room and rig back, stop audio, and restore inspector volumes
-        if (environmentRoot != null) environmentRoot.position = origEnvPos;
-        if (cameraRigRoot != null) cameraRigRoot.position = origRigPos;
+        if (environmentRoot != null) environmentRoot.position = _origEnvPos;
+        if (cameraRigRoot != null) cameraRigRoot.position = _origRigPos;
 
         if (rumbleAudio != null)
         {
             rumbleAudio.Stop();
-            rumbleAudio.volume = origRumbleVol;
+            rumbleAudio.volume = _origRumbleVol;
         }
-        if (alarmAudio != null)
+        if (playAlarm && alarmAudio != null)
         {
             alarmAudio.Stop();
-            alarmAudio.volume = origAlarmVol;
+            alarmAudio.volume = _origAlarmVol;
         }
+    }
 
-        onQuakeFinished?.Invoke();
+    private void JoltDynamicProps(float intensityMultiplier)
+    {
+        if (dynamicProps == null) return;
+
+        foreach (Rigidbody rb in dynamicProps)
+        {
+            if (rb == null) continue;
+
+            rb.isKinematic = false;
+            Vector3 impulse = new Vector3(
+                Random.Range(-1f, 1f),
+                Random.Range(0.05f, 0.3f), // slight upward hop to break floor friction
+                Random.Range(-1f, 1f)
+            ).normalized * (propJoltForce * intensityMultiplier);
+
+            rb.AddForce(impulse, ForceMode.Impulse);
+        }
     }
 }
