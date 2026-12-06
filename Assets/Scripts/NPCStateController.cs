@@ -51,6 +51,10 @@ public class NPCStateController : MonoBehaviour
     public Color panicBarColor = new Color(1f, 0.3f, 0.18f);
     public Color wakeUpBarColor = new Color(0.2f, 0.85f, 0.45f);
 
+    [Header("6. Player Thought UI")]
+    [Tooltip("Drag PlayerThoughtCanvas (with PlayerThoughtUI) here.")]
+    public PlayerThoughtUI thoughtUI;
+
     private AudioSource _audioSource;
     private NavMeshAgent _agent;
     private Coroutine _shoutRoutine;
@@ -87,6 +91,12 @@ public class NPCStateController : MonoBehaviour
     private IEnumerator ShoutLoopRoutine()
     {
         yield return new WaitForSeconds(initialShoutDelay);
+
+        // Prompts 1 & 2: "Someone's calling for help..." -> "Where are they?"
+        if (thoughtUI != null)
+        {
+            thoughtUI.PlayHeardHelpPrompt();
+        }
 
         while (currentState == NPCState.CallingForHelp)
         {
@@ -133,6 +143,9 @@ public class NPCStateController : MonoBehaviour
 
     private void EnterFollowingState()
     {
+        // Only trigger the "located" thought the first time the NPC is rescued (not after CPR revival)
+        bool wasCallingForHelp = (currentState == NPCState.CallingForHelp);
+
         currentState = NPCState.Following;
 
         if (_shoutRoutine != null)
@@ -149,6 +162,12 @@ public class NPCStateController : MonoBehaviour
         if (_agent.isOnNavMesh)
         {
             _agent.isStopped = false;
+        }
+
+        if (wasCallingForHelp && thoughtUI != null)
+        {
+            // Prompt 4: "\"Follow me, let's get out of here.\"" -> "I should find the exit..."
+            thoughtUI.PlayNpcLocatedPrompt();
         }
 
         // if (hudCanvas != null) hudCanvas.SetActive(true);
