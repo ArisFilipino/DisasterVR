@@ -1,0 +1,24 @@
+#PanicBar {
+    width: 100%;
+    height: 15px;
+    margin-top: 5px;
+}
+
+#Fill {
+    width: 0%;
+    height: 100%;
+    background-color: #00FF00;
+    border-radius: 5px;
+}
+
+#PanicValue {
+    color: #FFFFFF;
+    font-size: 12px;
+    -unity-text-align: middle-right;
+}
+
+#PanicLabel {
+    color: white;
+    font-size: 14px;
+    -unity-font-style: bold;
+}
