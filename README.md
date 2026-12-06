@@ -1,17 +1,19 @@
-# DisasterVR (v0.6)
+# DisasterVR (v0.7)
 
 A virtual reality disaster preparedness and NPC rescue built in Unity with the Meta XR Interaction SDK.
 
 ---
 
-## SECTION 1: v0.6 STATE
+## SECTION 1: v0.7 STATE
 
 ### Current Functionalities
 
 - [x] **Earthquake & Aftershock Simulation**: Environmental tremors accompanied by SFX, with randomized aftershocks.
 - [x] **Interactive Objects**: Hand/controller touch interaction to interact with scene objects with proper audio and visual feedback.
 - [x] **NPC Callout & Follow Player**: NPC primitive in bathroom calls out for help until player locates them, and follows player.
-- [x] **Smoke Visual Transition**: Visual smoke transition during earthquake. 
+- [x] **Smoke Visual Transition**: Visual smoke transition during earthquake.
+- [x] **Player Guide UI**: A UI guides the player into what they need to do.
+- [x] **Exit Triggers**: Player is brought back to the house when they try to leave prematurely. Exit is only successful when the NPC is following the player.
 
 ---
 
@@ -20,7 +22,6 @@ A virtual reality disaster preparedness and NPC rescue built in Unity with the M
 - [ ] **NPC Refinement**: NPC asset.
 - [ ] **NPC Panic Meter**: Panic Meter HUD on upper right of screen to show NPC's panic meter (max = faint).
 - [ ] **NPC CPR**: CPR mechanic where when NPC faints, continuous CPR motion must be applied to wake up NPC.
-- [ ] **Scene Destruction**: Structural and environmental damage triggered upon earthquake impact.
 - [ ] **Dynamic Hazards**: Hazards that appear while player tries to get through a level (e.g. falling debris).
 
 ---
