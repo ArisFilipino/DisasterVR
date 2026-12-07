@@ -37111,11 +37111,13 @@ MonoBehaviour:
   baselinePanicRate: 1.2
   farPanicRate: 5
   wakeUpMeter: 0
-  cprHandReach: 0.75
+  cprHandReach: 1.4
   pumpDownSpeed: -0.3
   gainPerPump: 14
   decayGraceTime: 1.6
   wakeUpDecayRate: 22
+  faintedFloorOffset: 0.18
+  characterVisual: {fileID: 2074275825}
   hudCanvas: {fileID: 0}
   statusSlider: {fileID: 0}
   sliderFillImage: {fileID: 0}

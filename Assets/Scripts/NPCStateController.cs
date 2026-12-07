@@ -37,13 +37,18 @@ public class NPCStateController : MonoBehaviour
 
     [Header("4. Faint & VR CPR Settings")]
     [Range(0f, 100f)] public float wakeUpMeter = 0f;
-    public float cprHandReach = 0.75f;      // Max distance from hands to fainted NPC
+    public float cprHandReach = 1.4f;       // Max distance from hands to fainted NPC (covers chest when lying down)
     public float pumpDownSpeed = -0.30f;    // Downward hand speed (m/s) to count a compression
     public float gainPerPump = 14.0f;       // Wake-up progress per CPR compression
     public float decayGraceTime = 1.6f;     // Seconds allowed between pumps before decay starts
     public float wakeUpDecayRate = 22.0f;   // Wake-up lost per sec if player stops CPR
+    public float faintedFloorOffset = 0.18f;// Vertical lift when lying down so the character's back sits on the floor
 
-    [Header("5. Upper-Right HUD References")]
+    [Header("5. Character Visual Reference")]
+    [Tooltip("Drag the child 3D character model (e.g., 'hero') here so only the visual model lies down while NavMeshAgent stays upright.")]
+    public Transform characterVisual;
+
+    [Header("6. Upper-Right HUD References")]
     public GameObject hudCanvas;
     public Slider statusSlider;
     public Image sliderFillImage;
@@ -51,7 +56,7 @@ public class NPCStateController : MonoBehaviour
     public Color panicBarColor = new Color(1f, 0.3f, 0.18f);
     public Color wakeUpBarColor = new Color(0.2f, 0.85f, 0.45f);
 
-    [Header("6. Player Thought UI")]
+    [Header("7. Player Thought UI")]
     [Tooltip("Drag PlayerThoughtCanvas (with PlayerThoughtUI) here.")]
     public PlayerThoughtUI thoughtUI;
 
@@ -60,6 +65,8 @@ public class NPCStateController : MonoBehaviour
     private Coroutine _shoutRoutine;
     private Quaternion _uprightRotation;
     private Quaternion _faintedRotation;
+    private Vector3 _visualUprightPos;
+    private Quaternion _visualUprightRot;
 
     // CPR tracking
     private float _prevLeftY;
@@ -72,7 +79,13 @@ public class NPCStateController : MonoBehaviour
         _audioSource = GetComponent<AudioSource>();
         _agent = GetComponent<NavMeshAgent>();
         _uprightRotation = transform.rotation;
-        _faintedRotation = _uprightRotation * Quaternion.Euler(90f, 0f, 0f);
+        _faintedRotation = _uprightRotation * Quaternion.Euler(-90f, 0f, 0f);
+
+        if (characterVisual != null)
+        {
+            _visualUprightPos = characterVisual.localPosition;
+            _visualUprightRot = characterVisual.localRotation;
+        }
 
         _agent.isStopped = true;
         if (hudCanvas != null) hudCanvas.SetActive(false);
@@ -158,9 +171,20 @@ public class NPCStateController : MonoBehaviour
             _audioSource.Stop();
         }
 
-        transform.rotation = _uprightRotation;
+        // Stand character back upright
+        if (characterVisual != null)
+        {
+            characterVisual.localPosition = _visualUprightPos;
+            characterVisual.localRotation = _visualUprightRot;
+        }
+        else
+        {
+            transform.rotation = _uprightRotation;
+        }
+
         if (_agent.isOnNavMesh)
         {
+            _agent.updateRotation = true;
             _agent.isStopped = false;
         }
 
@@ -217,16 +241,30 @@ public class NPCStateController : MonoBehaviour
         if (_agent.isOnNavMesh)
         {
             _agent.isStopped = true;
+            _agent.updateRotation = false; // Prevent NavMeshAgent from forcing the NPC upright
             _agent.ResetPath();
         }
 
-        // Lay capsule flat on the floor to visually show fainting
-        transform.rotation = _faintedRotation;
+        // Lay character flat on their back on the floor for CPR
+        if (characterVisual != null)
+        {
+            characterVisual.localRotation = Quaternion.Euler(-90f, 0f, 0f);
+            characterVisual.localPosition = _visualUprightPos + new Vector3(0f, faintedFloorOffset, 0f);
+        }
+        else
+        {
+            transform.rotation = _faintedRotation;
+        }
 
         if (leftHand != null) _prevLeftY = leftHand.position.y;
         if (rightHand != null) _prevRightY = rightHand.position.y;
 
         UpdateHUD("PERFORM CPR!", wakeUpMeter, wakeUpBarColor);
+
+        if (thoughtUI != null)
+        {
+            thoughtUI.PlayNpcFaintedPrompt();
+        }
     }
 
     private void UpdateFaintedCPR()

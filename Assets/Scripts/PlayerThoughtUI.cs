@@ -78,6 +78,16 @@ public class PlayerThoughtUI : MonoBehaviour
         });
     }
 
+    // 5: Triggered when the NPC's panic reaches 100% and they faint
+    public void PlayNpcFaintedPrompt()
+    {
+        PlayLines(new[]
+        {
+            "Oh no, did he just faint?!",
+            "I better wake him up soon."
+        });
+    }
+
     public void PlayLines(string[] lines)
     {
         if (_activeRoutine != null) StopCoroutine(_activeRoutine);
