@@ -1,3 +1,4 @@
+using UnityEngine.InputSystem;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
@@ -269,13 +270,13 @@ public class NPCStateController : MonoBehaviour
 
     private void UpdateFaintedCPR()
     {
-        bool bothHandsOverNPC = false;
+        bool withinReach = false;
 
         if (leftHand != null && rightHand != null)
         {
             float leftDist = Vector3.Distance(leftHand.position, transform.position);
             float rightDist = Vector3.Distance(rightHand.position, transform.position);
-            bothHandsOverNPC = (leftDist <= cprHandReach && rightDist <= cprHandReach);
+            withinReach = (leftDist <= cprHandReach && rightDist <= cprHandReach);
 
             float dt = Mathf.Max(Time.deltaTime, 0.0001f);
             float leftVelY = (leftHand.position.y - _prevLeftY) / dt;
@@ -284,21 +285,35 @@ public class NPCStateController : MonoBehaviour
             _prevLeftY = leftHand.position.y;
             _prevRightY = rightHand.position.y;
 
-            if (bothHandsOverNPC)
+            if (withinReach)
             {
-                // Detect downward compression stroke with both controllers
+                // 1. Physical VR gesture: downward compression stroke with both controllers
                 if (!_handsWereDown && leftVelY <= pumpDownSpeed && rightVelY <= pumpDownSpeed)
                 {
                     _handsWereDown = true;
-                    _lastPumpTime = Time.time;
-                    wakeUpMeter = Mathf.Clamp(wakeUpMeter + gainPerPump, 0f, 100f);
+                    RegisterCprPump("VR Hand Compression");
                 }
-                // Reset stroke once hands lift back up
                 else if (_handsWereDown && leftVelY > 0.1f && rightVelY > 0.1f)
                 {
                     _handsWereDown = false;
                 }
             }
+        }
+
+        // Also check playerHead proximity (covers full body length when lying down)
+        if (!withinReach && playerHead != null)
+        {
+            withinReach = Vector3.Distance(playerHead.position, transform.position) <= (cprHandReach + 0.6f);
+        }
+
+        // 2. Simulator / Quest Trigger fallback (works with Unity 6 New Input System + Meta XR Simulator 'T' key)
+        bool cKeyPressed = Keyboard.current != null && Keyboard.current.cKey.wasPressedThisFrame;
+        bool triggerPressed = OVRInput.GetDown(OVRInput.Button.PrimaryIndexTrigger) ||
+                            OVRInput.GetDown(OVRInput.Button.SecondaryIndexTrigger);
+
+        if (withinReach && (cKeyPressed || triggerPressed))
+        {
+            RegisterCprPump(cKeyPressed ? "Keyboard C" : "Index Trigger");
         }
 
         // Drain Wake Up meter if player stops pumping for more than decayGraceTime seconds
@@ -315,6 +330,13 @@ public class NPCStateController : MonoBehaviour
             panicMeter = 30f; // Recovered with manageable panic
             EnterFollowingState();
         }
+    }
+
+    private void RegisterCprPump(string source)
+    {
+        _lastPumpTime = Time.time;
+        wakeUpMeter = Mathf.Clamp(wakeUpMeter + gainPerPump, 0f, 100f);
+        Debug.Log($"[CPR] Pump registered via {source}! WakeUpMeter = {wakeUpMeter:F0}/100");
     }
 
     private void UpdateHUD(string label, float value, Color barColor)
